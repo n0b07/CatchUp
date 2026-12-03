@@ -18,8 +18,9 @@ need:
 - 1.1 added lifecycle-runtime-compose lib
 - 1.2 FINE + COARSE location in manifest
 - 1.3 LocationPermission.kt (permission gate)
+- 1.4 wrapped the app in LocationPermissionGate in MainActivity (shows "Location allowed. Radar coming soon." when precise is allowed)
 
-next -> 1.4 put the gate in MainActivity
+next -> 1.5 test all the perm cases on emulator (allow, approx, deny, deny twice, settings)
 
 ## stuff to remember
 - package com.nob.catchup
