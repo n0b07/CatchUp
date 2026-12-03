@@ -19,8 +19,19 @@ need:
 - 1.2 FINE + COARSE location in manifest
 - 1.3 LocationPermission.kt (permission gate)
 - 1.4 wrapped the app in LocationPermissionGate in MainActivity (shows "Location allowed. Radar coming soon." when precise is allowed)
+- moved project to Documents/NITK/ACM/CatchUp (next to Nexus_AI)
+- 1.5 tested all perm cases on emulator, all work:
+  - fresh install -> "needs your precise location"
+  - approx only -> asks for precise
+  - precise -> "location allowed"
+  - deny once -> try again screen, deny twice -> blocked, open settings
+  - turn it on in settings + back -> goes straight in (resume effect works)
+- to reset perms: long press app in app drawer -> app info -> permissions -> location. or uninstall + run again for a totally fresh start
+- apps dont show on home screen, theyre in the app drawer (drag up from home)
 
-next -> 1.5 test all the perm cases on emulator (allow, approx, deny, deny twice, settings)
+step 1 done
+
+next -> step 2 live gps
 
 ## stuff to remember
 - package com.nob.catchup
