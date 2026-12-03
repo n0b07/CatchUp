@@ -1,0 +1,57 @@
+# notes
+
+catch_up learning phase 2 - gps radar app (campus assassin thing)
+
+radar w no map. me = dot in middle, prey = dot placed by dist + direction. prey is hardcoded campus coord for now
+
+need:
+- location perm at runtime, handle deny properly
+- live gps (FusedLocationProviderClient, high accuracy, every few sec)
+- haversine dist + bearing on screen
+- zones: cold >500m, warm 100-500, hot <100
+- bonus: compass rotation, smooth gps (moving avg, kalman later)
+- lvl 2: foreground service + notif ("hunting active - prey 120m NE") + stop btn, has to work when minimised
+- submit repo link + readme + apk in group
+
+## done so far
+- step 0 setup done. empty activity (compose), minSdk 26, runs on emulator, pushed
+- 1.1 added lifecycle-runtime-compose lib
+- 1.2 FINE + COARSE location in manifest
+- 1.3 LocationPermission.kt (permission gate)
+
+next -> 1.4 put the gate in MainActivity
+
+## stuff to remember
+- package com.nob.catchup
+- testing on the "Medium Phone" emulator rn, use real phone later for walking gps tests
+- files i actually touch: MainActivity.kt, AndroidManifest.xml, app/build.gradle.kts, libs.versions.toml + whatever new files
+- ui/theme, res/, gradle wrapper stuff = generated, dont need to touch
+- adding a lib = line in libs.versions.toml, then implementation(libs.x.y.z) in app build.gradle (dashes -> dots), then sync now
+- android view in project panel hides files like this one, switch to "Project" view
+
+coroutines
+- main thread draws ui, block it ~5s = app not responding
+- suspend fn can pause w/o blocking. delay() not Thread.sleep()
+- launch = do job no result, async/await = get result later
+- scope dies -> its coroutines get cancelled (viewModelScope etc)
+- Flow = many values over time (gps), StateFlow = always has latest value
+- callbackFlow wraps callback apis into a flow
+
+compose
+- ui = f(state), state changes -> redraw (recomposition)
+- remember = keep value across redraws, rememberSaveable = also survives rotation
+- Column/Row/Box, Modifier order matters
+- canvas (0,0) top left, y goes DOWN
+
+android
+- activity gets rebuilt on rotation, viewmodel doesnt -> keep state in viewmodel
+- location is a dangerous perm -> manifest AND ask at runtime
+- FINE = few m, COARSE = 1-3km. need both in manifest or android 12+ wont give the precise/approx choice
+- gate states: NotAsked, Precise, Approximate, Denied, Blocked
+- shouldShowRequestPermissionRationale -> false after 2 denies = blocked, send to settings
+- LifecycleResumeEffect rechecks perm when coming back from settings
+
+## issues
+- LocalContext.current as Activity gave a warning (can crash if context isnt an activity). used requireNotNull(LocalActivity.current) instead
+- .idea/ showing in git status -> added /.idea/ to .gitignore
+- git init asked hash algo -> sha1 (github)
