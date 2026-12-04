@@ -42,7 +42,13 @@ step 2 live gps
   - @SuppressLint("MissingPermission") cos android cant see that the gate already checked the perm
   - nothing shows on screen yet, nobody is collecting the flow
 
-next -> 2.3 viewmodel (holds latest location in a StateFlow)
+- 2.3 RadarViewModel.kt -> location: StateFlow<Location?> (the scoreboard, always has the latest location, null before the first fix)
+  - AndroidViewModel instead of ViewModel cos it needs the app context for locationUpdates
+  - stateIn turns the flow (tap) into a StateFlow (scoreboard)
+  - WhileSubscribed(5000) = gps only runs while the screen is watching. waits 5s before stopping so rotating the phone doesnt restart gps
+  - added lifecycle-viewmodel-compose lib (for viewModel() in compose, used in 2.4)
+
+next -> 2.4 show lat/lng on screen
 
 ## stuff to remember
 - package com.nob.catchup
