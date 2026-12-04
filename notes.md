@@ -31,7 +31,10 @@ need:
 
 step 1 done
 
-next -> step 2 live gps
+step 2 live gps
+- 2.1 added play-services-location 21.3.0 (googles location lib, has FusedLocationProviderClient). this time added a version line in [versions] too since its not from the androidx family
+
+next -> 2.2 location flow (turn gps callbacks into a Flow)
 
 ## stuff to remember
 - package com.nob.catchup
