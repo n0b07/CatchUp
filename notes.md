@@ -34,7 +34,15 @@ step 1 done
 step 2 live gps
 - 2.1 added play-services-location 21.3.0 (googles location lib, has FusedLocationProviderClient). this time added a version line in [versions] too since its not from the androidx family
 
-next -> 2.2 location flow (turn gps callbacks into a Flow)
+- 2.2 LocationUpdates.kt -> locationUpdates(context) gives a Flow<Location>, new one every ~2s
+  - fused client = googles location thing (gps + wifi + cell towers mixed)
+  - LocationRequest: PRIORITY_HIGH_ACCURACY, every 2000ms, not faster than 1000ms
+  - LocationCallback = google calls this when it has a new location. trySend pushes it into the flow
+  - awaitClose = cleanup when nobody listens anymore -> removeLocationUpdates (gps off, saves battery)
+  - @SuppressLint("MissingPermission") cos android cant see that the gate already checked the perm
+  - nothing shows on screen yet, nobody is collecting the flow
+
+next -> 2.3 viewmodel (holds latest location in a StateFlow)
 
 ## stuff to remember
 - package com.nob.catchup
