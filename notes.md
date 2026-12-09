@@ -103,7 +103,19 @@ step 4 radar
   - onSurfaceVariant = the themes quieter grey text colour
   - most important stuff biggest, extra info small
 
-next -> 4.4 test moving around + commit
+- 4.4 tested: next to nitk -> dot near centre, few hundred m -> between rings, mangalore -> stuck on top edge
+
+step 4 done
+
+step 5 zones
+- 5.1 Zone.kt -> enum Hot/Warm/Cold, each w a label
+  - Zone.forDistance(m): under 100 = hot, 100 to 500 = warm, over 500 = cold
+  - exactly 100 and exactly 500 count as warm (task says warm 100-500)
+  - companion object = stuff that belongs to the enum itself not one value, like static in c++. so its Zone.forDistance(...)
+  - limits are named constants (HOT_UNDER_M, WARM_UP_TO_M) so theyre easy to change
+  - ZoneTest.kt checks the edges (99.9, 100, 500, 500.1)
+
+next -> 5.2 colour the screen by zone
 
 ## stuff to remember
 - package com.nob.catchup
