@@ -60,7 +60,17 @@ step 2 live gps
 
 step 2 done
 
-next -> step 3 maths (haversine distance + bearing to the prey)
+step 3 maths
+- prey = NITK campus point 13.011846, 74.794848 (in Prey.kt, hardcoded for now)
+- 3.1 GeoMath.kt
+  - distanceMeters = haversine. earth radius 6371 km. works on a sphere so its accurate even far away (flat pythagoras goes wrong)
+  - bearingDegrees = direction from me to prey, 0 = N, 90 = E, 180 = S, 270 = W. atan2 gives -180..180 so +360 %360 makes it 0..360
+  - compassDirection = 8 names (N NE E SE S SW W NW), each covers 45 deg. +22.5 so N covers 337.5-22.5
+  - sin/cos want radians not degrees -> Math.toRadians
+  - coerceAtMost(1.0) cos rounding can make sqrt(a) like 1.0000000001 and asin breaks above 1
+- GeoMathTest.kt in app/src/test: 1 deg lat ~ 111195 m, same place = 0, N/E/S/W bearings, compass names. runs on laptop, no emulator. right click file -> run
+
+next -> 3.2 show distance + direction to prey on screen
 
 ## stuff to remember
 - package com.nob.catchup
