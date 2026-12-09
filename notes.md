@@ -153,7 +153,17 @@ step 6 bonus
 
 step 6 done
 
-next -> step 7 level 2 (foreground service)
+step 7 level 2 (foreground service)
+- service = part of an app that runs w no screen. activity = screen, service = background worker
+- foreground service = a service android promises not to kill, BUT it has to show a notification the whole time so the user knows
+- 7.1 manifest + empty TrackingService.kt
+  - FOREGROUND_SERVICE = allowed to run one
+  - FOREGROUND_SERVICE_LOCATION = android 14+ wants the type too (location)
+  - POST_NOTIFICATIONS = android 13+ needs permission to show notifs (asked at runtime later)
+  - <service> inside <application> = tells android the service exists. exported=false = other apps cant start it. foregroundServiceType=location
+  - onBind returns null = nothing connects to it directly, we just start/stop it
+
+next -> 7.2 service tracks location + shows the notification
 
 ## stuff to remember
 - package com.nob.catchup
