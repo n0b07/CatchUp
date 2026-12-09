@@ -188,7 +188,14 @@ step 7 level 2 (foreground service)
   - small icon = androids built in location icon for now
   - nothing starts it yet -> cant see it till 7.4
 
-next -> 7.3 stop button on the notification
+- 7.3 stop button on the notif
+  - addAction(0, "Stop", stopIntent()) = a button under the notif text. 0 = no icon
+  - stopIntent = PendingIntent.getService -> when tapped, android starts the service again but w action ACTION_STOP
+  - onStartCommand checks the action first: if its STOP -> stopForeground(REMOVE) takes the notif away, stopSelf() ends the service -> onDestroy -> gps off, running = false
+  - ACTION_STOP is just a unique string, package name in front so it cant clash w anything
+  - request code 1 for stop vs 0 for open app so android keeps them as 2 different PendingIntents
+
+next -> 7.4 start/stop button in the app + ask for notification permission
 
 ## stuff to remember
 - package com.nob.catchup

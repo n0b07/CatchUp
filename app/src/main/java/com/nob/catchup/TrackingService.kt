@@ -26,6 +26,12 @@ class TrackingService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         createChannel()
         ServiceCompat.startForeground(
             this,
@@ -69,6 +75,7 @@ class TrackingService : Service() {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(openAppIntent())
+            .addAction(0, "Stop", stopIntent())
             .build()
 
     private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
@@ -78,7 +85,15 @@ class TrackingService : Service() {
         PendingIntent.FLAG_IMMUTABLE
     )
 
+    private fun stopIntent(): PendingIntent = PendingIntent.getService(
+        this,
+        1,
+        Intent(this, TrackingService::class.java).setAction(ACTION_STOP),
+        PendingIntent.FLAG_IMMUTABLE
+    )
+
     companion object {
+        const val ACTION_STOP = "com.nob.catchup.STOP"
         const val CHANNEL_ID = "hunting"
         const val NOTIFICATION_ID = 1
 
