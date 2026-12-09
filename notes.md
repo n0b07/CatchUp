@@ -203,7 +203,21 @@ step 7 level 2 (foreground service)
   - RequestPermission (single) vs RequestMultiplePermissions (what the location gate used)
   - LocalContext.current is fine here (only need a context, not an activity)
 
-next -> 7.5 test w app minimised + commit
+- 7.5 tested: start -> notif shows "Hunting active – prey ... m NW" w stop btn. minimised app + moved emulator location -> notif distance still updated. stop from notif + stop from app both work
+
+step 7 done (level 2)
+
+- extra fix (6.4) compass was jittery
+  - HeadingSmoother in Compass.kt. each new reading only moves the heading 15% of the way (alpha 0.15) -> twitches get damped
+  - cant just average the angles: 350 and 10 average to 180 (south!) but should be 0 (north). so it smooths the x,y point on a circle (cos, sin) instead, then atan2 back to an angle
+  - smaller alpha = smoother but slower to turn
+  - smoothedHeading(0.15) on the heading flow in the viewmodel, same idea as smoothed(4) for gps
+  - HeadingSmootherTest: first = itself, only moves part way, 350 -> 10 stays near north
+  - still jittered a bit when still -> added a dead zone: only update the dial when the heading has changed by 2 deg or more since what's shown. tiny wobbles get ignored completely
+  - angleDifference(a, b) = shortest way round the circle, so 350 vs 10 = 20 not 340
+  - smoothedHeading(alpha = 0.15, deadZoneDeg = 2f). named arguments make the call readable
+
+next -> step 8 readme + apk + submit
 
 ## stuff to remember
 - package com.nob.catchup

@@ -15,5 +15,6 @@ class RadarViewModel(application: Application) : AndroidViewModel(application) {
     //5 seconds otherwise it'll shut off every time we switch to potrait/landscape
 
     val heading: StateFlow<Float?> = headingUpdates(application)
+        .smoothedHeading(alpha = 0.15, deadZoneDeg = 2f)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 }
