@@ -217,7 +217,12 @@ step 7 done (level 2)
   - angleDifference(a, b) = shortest way round the circle, so 350 vs 10 = 20 not 340
   - smoothedHeading(alpha = 0.15, deadZoneDeg = 2f). named arguments make the call readable
 
-next -> step 8 readme + apk + submit
+step 8 submit
+- 8.1 README.md in the repo root: what it is, apk download (releases page), features, how it works, file list, build/run, tests, tech, ai note
+- screenshots section is empty -> add my own later
+- apk = the installable app file (like a .exe for android). debug apk is fine for submitting, no signing key needed
+
+next -> 8.2 build the apk + github release
 
 ## stuff to remember
 - package com.nob.catchup
