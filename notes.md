@@ -70,7 +70,17 @@ step 3 maths
   - coerceAtMost(1.0) cos rounding can make sqrt(a) like 1.0000000001 and asin breaks above 1
 - GeoMathTest.kt in app/src/test: 1 deg lat ~ 111195 m, same place = 0, N/E/S/W bearings, compass names. runs on laptop, no emulator. right click file -> run
 
-next -> 3.2 show distance + direction to prey on screen
+- 3.2 RadarScreen shows prey name, distance, direction under the coords
+  - distance + bearing recalculated every new location (every redraw)
+  - formatDistance: under 1000 -> "742 m", else "1.35 km"
+  - direction shows name + degrees eg "NE (47°)"
+  - ${...} inside a string = put the value in (string template)
+
+- running tests switches the run config (dropdown next to the play btn) to GeoMathTest -> play just reruns tests. switch it back to "app"
+
+step 3 done
+
+next -> step 4 radar screen (canvas, circles, dots)
 
 ## stuff to remember
 - package com.nob.catchup
