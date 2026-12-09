@@ -163,7 +163,21 @@ step 7 level 2 (foreground service)
   - <service> inside <application> = tells android the service exists. exported=false = other apps cant start it. foregroundServiceType=location
   - onBind returns null = nothing connects to it directly, we just start/stop it
 
-next -> 7.2 service tracks location + shows the notification
+- 7.2 TrackingService does the work now
+  - onStartCommand = runs when someone starts the service
+  - startForeground = "im a foreground service, heres my notification". has to happen fast after starting or android crashes the app. type = location
+  - notification channel "Hunting" = android 8+ groups notifs into channels, user can mute per channel. IMPORTANCE_LOW = no sound/popup, just sits there
+  - own coroutine scope (no viewModelScope here, its not a screen). SupervisorJob + Main. scope.cancel() in onDestroy = stops gps
+  - tracking job only started once (if tracking == null) cos onStartCommand can run again
+  - collects locationUpdates(...).smoothed(4) like the viewmodel, works out distance + direction, updates the notif text eg "Hunting active – prey 120 m NE"
+  - notify(same id) = replace the notif, not a new one. setOnlyAlertOnce = dont buzz each update. setOngoing = cant swipe it away
+  - tapping the notif opens the app (PendingIntent = a "do this later" note android holds for us. FLAG_IMMUTABLE required on new android)
+  - running StateFlow in companion object -> true while service is alive, app reads it in 7.4 for the button
+  - START_NOT_STICKY = if android kills it, dont restart it by itself
+  - small icon = androids built in location icon for now
+  - nothing starts it yet -> cant see it till 7.4
+
+next -> 7.3 stop button on the notification
 
 ## stuff to remember
 - package com.nob.catchup
