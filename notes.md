@@ -151,6 +151,17 @@ step 6 bonus
   - MovingAverageTest: first point = itself, 2 points = midpoint, old points get dropped
   - kalman filter = the smarter version (task says later), not doing it now
 
+- 6.3 compass dial round the radar (like a real compass app) instead of the single north dot
+  - radar shrunk to 70% of the space, dial in the outer 30%
+  - ticks every 10 deg, longer + thicker every 30
+  - labels every 30: N E S W at 0/90/180/270 (bigger, bold, N red), numbers for the rest
+  - whole dial turns w the phone (same "degrees - heading" as the prey dot)
+  - small triangle at the top = which way the phone points. doesnt move
+  - at(degrees, distance) = little helper inside the canvas that turns "angle + how far out" into x,y. used for ticks, labels and prey
+  - text on a canvas needs rememberTextMeasurer -> measure the text (to know its size) -> drawText centred on the spot
+  - no compass -> heading null -> dial just stays N up
+  - first version was hard to read on a small screen -> bigger labels (N E S W 20sp bold, numbers 13sp medium), thicker + longer ticks, radar 64% instead of 70% so the dial gets more room
+
 step 6 done
 
 step 7 level 2 (foreground service)
