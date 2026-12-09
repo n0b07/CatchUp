@@ -98,7 +98,12 @@ step 4 radar
   - for now up = north always. compass rotation is step 6
   - moved the distance/bearing calc above the radar in RadarScreen so the radar can use them
 
-next -> 4.3 tidy the screen layout
+- 4.3 tidied the screen: "Hunting: NITK" on top, radar, then BIG distance + direction, my coords + accuracy small and grey at the bottom
+  - MaterialTheme.typography = the themes text sizes (displaySmall big, titleLarge, titleMedium, bodySmall small)
+  - onSurfaceVariant = the themes quieter grey text colour
+  - most important stuff biggest, extra info small
+
+next -> 4.4 test moving around + commit
 
 ## stuff to remember
 - package com.nob.catchup

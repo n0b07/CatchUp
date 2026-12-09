@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,16 +33,23 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
             val distance = GeoMath.distanceMeters(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
             val bearing = GeoMath.bearingDegrees(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
 
+            Text("Hunting: ${Prey.NAME}", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(16.dp))
+
             RadarView(distance, bearing, Modifier.fillMaxWidth())
             Spacer(Modifier.height(24.dp))
-            Text("Latitude: %.6f".format(here.latitude))
-            Text("Longitude: %.6f".format(here.longitude))
-            Text("Accuracy: ±%.0f m".format(here.accuracy))
 
+            Text(formatDistance(distance), style = MaterialTheme.typography.displaySmall)
+            Text(
+                "${GeoMath.compassDirection(bearing)} (%.0f°)".format(bearing),
+                style = MaterialTheme.typography.titleLarge
+            )
             Spacer(Modifier.height(24.dp))
-            Text("Prey: ${Prey.NAME}")
-            Text("Distance: ${formatDistance(distance)}")
-            Text("Direction: ${GeoMath.compassDirection(bearing)} (%.0f°)".format(bearing))
+
+            val small = MaterialTheme.typography.bodySmall
+            val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+            Text("You: %.6f, %.6f".format(here.latitude, here.longitude), style = small, color = quiet)
+            Text("GPS accuracy ±%.0f m".format(here.accuracy), style = small, color = quiet)
         }
     }
 }
