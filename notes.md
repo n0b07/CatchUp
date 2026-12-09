@@ -55,7 +55,12 @@ step 2 live gps
   - "%.6f".format(x) = 6 decimals, like printf. 6 decimals of lat ~ 10cm
   - MainActivity: swapped the placeholder text for RadarScreen()
 
-next -> 2.5 test w fake location on emulator (extended controls -> location)
+- 2.5 tested: emulator extended controls (... above the phone / ctrl+shift+a) -> location -> search NITK Surathkal -> set location. numbers changed to ~13.01, 74.79 within ~2s. other places work too
+  - if nothing changes, reopen the app then set location again
+
+step 2 done
+
+next -> step 3 maths (haversine distance + bearing to the prey)
 
 ## stuff to remember
 - package com.nob.catchup
