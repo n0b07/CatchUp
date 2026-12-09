@@ -122,7 +122,26 @@ step 5 zones
   - prey dot uses the zone colour now (RadarView takes preyColor instead of picking red itself)
   - kept colours out of Zone.kt so the zone logic doesnt depend on compose (tests stay simple)
 
-next -> 5.3 test hot/warm/cold w emulator + commit
+- 5.3 tested all 3 zones w emulator locations, colours + words right
+
+step 5 done
+
+step 6 bonus
+- 6.1 compass rotation
+  - Compass.kt -> headingUpdates(context): Flow<Float>, which way the phone points, 0 = N, 90 = E
+  - uses the rotation vector sensor (android mixes magnetometer + accelerometer + gyro into one). same callbackFlow idea as LocationUpdates
+  - getRotationMatrixFromVector + getOrientation -> orientation[0] = azimuth (compass angle) in radians, -pi..pi -> degrees 0..360
+  - if the phone has no such sensor the flow just closes -> heading stays null -> radar stays north-up
+  - SENSOR_DELAY_UI = updates fast enough for a screen (~60ms)
+  - viewmodel: heading StateFlow, same stateIn + WhileSubscribed as location
+  - RadarView: prey angle = bearing - heading. if prey is N (0) and im facing E (90) -> prey is -90 = to my left. makes sense
+  - north marker = small dot on the outer ring at -heading, so you can see where north is
+  - bottom line shows "Phone facing 45°" or "No compass: north is up"
+  - its magnetic north not true north, ~1-2 deg off here, doesnt matter
+  - only right when phone is held upright in portrait
+  - test on emulator: extended controls -> virtual sensors -> rotate the phone (Z-rot)
+
+next -> 6.2 smooth gps jitter (moving average)
 
 ## stuff to remember
 - package com.nob.catchup

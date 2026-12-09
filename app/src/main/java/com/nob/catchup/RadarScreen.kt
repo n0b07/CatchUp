@@ -22,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
     val location by radarViewModel.location.collectAsStateWithLifecycle()
+    val heading by radarViewModel.heading.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -41,7 +42,7 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
             val zone = Zone.forDistance(distance)
             val color = zoneColor(zone)
 
-            RadarView(distance, bearing, color, Modifier.fillMaxWidth())
+            RadarView(distance, bearing, heading, color, Modifier.fillMaxWidth())
             Spacer(Modifier.height(24.dp))
 
             Text(zone.label, style = MaterialTheme.typography.headlineLarge, color = color, fontWeight = FontWeight.Bold)
@@ -56,6 +57,11 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
             val quiet = MaterialTheme.colorScheme.onSurfaceVariant
             Text("You: %.6f, %.6f".format(here.latitude, here.longitude), style = small, color = quiet)
             Text("GPS accuracy ±%.0f m".format(here.accuracy), style = small, color = quiet)
+            Text(
+                heading?.let { "Phone facing %.0f°".format(it) } ?: "No compass: north is up",
+                style = small,
+                color = quiet
+            )
         }
     }
 }

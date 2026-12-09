@@ -20,7 +20,13 @@ fun radarFraction(meters: Double): Float =
     sqrt(meters.coerceIn(0.0, RADAR_RANGE_M) / RADAR_RANGE_M).toFloat()
 
 @Composable
-fun RadarView(preyDistanceM: Double, preyBearingDeg: Double, preyColor: Color, modifier: Modifier = Modifier) {
+fun RadarView(
+    preyDistanceM: Double,
+    preyBearingDeg: Double,
+    headingDeg: Float?,
+    preyColor: Color,
+    modifier: Modifier = Modifier
+) {
     val lineColor = MaterialTheme.colorScheme.primary
     val meColor = MaterialTheme.colorScheme.onSurface
 
@@ -37,8 +43,17 @@ fun RadarView(preyDistanceM: Double, preyBearingDeg: Double, preyColor: Color, m
 
         drawCircle(meColor, 7.dp.toPx(), center)
 
+        val turn = (headingDeg ?: 0f).toDouble()
+
+        val north = Math.toRadians(-turn)
+        val northPosition = Offset(
+            x = center.x + radius * sin(north).toFloat(),
+            y = center.y - radius * cos(north).toFloat()
+        )
+        drawCircle(lineColor, 6.dp.toPx(), northPosition)
+
         val preyRadius = radius * radarFraction(preyDistanceM)
-        val angle = Math.toRadians(preyBearingDeg)
+        val angle = Math.toRadians(preyBearingDeg - turn)
         val preyPosition = Offset(
             x = center.x + preyRadius * sin(angle).toFloat(),
             y = center.y - preyRadius * cos(angle).toFloat()
