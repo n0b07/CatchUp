@@ -195,7 +195,15 @@ step 7 level 2 (foreground service)
   - ACTION_STOP is just a unique string, package name in front so it cant clash w anything
   - request code 1 for stop vs 0 for open app so android keeps them as 2 different PendingIntents
 
-next -> 7.4 start/stop button in the app + ask for notification permission
+- 7.4 HuntButton.kt -> "Start hunting" / "Stop hunting" button under the direction
+  - TrackingService.start(context) = ContextCompat.startForegroundService (has to be this not startService for a foreground one). stop = stopService -> onDestroy -> notif gone, gps off
+  - put start/stop in the service companion so the button doesnt need to know how intents work
+  - button watches TrackingService.running -> shows Stop while its running, Start when not. so it stays right even if you stop it from the notif
+  - android 13+ (TIRAMISU = api 33): ask POST_NOTIFICATIONS first if not granted. whatever they answer we start anyway, tracking still works, they just wont see the notif if they said no
+  - RequestPermission (single) vs RequestMultiplePermissions (what the location gate used)
+  - LocalContext.current is fine here (only need a context, not an activity)
+
+next -> 7.5 test w app minimised + commit
 
 ## stuff to remember
 - package com.nob.catchup

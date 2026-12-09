@@ -51,7 +51,10 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
                 "${GeoMath.compassDirection(bearing)} (%.0f°)".format(bearing),
                 style = MaterialTheme.typography.titleLarge
             )
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(16.dp))
+
+            HuntButton()
+            Spacer(Modifier.height(16.dp))
 
             val small = MaterialTheme.typography.bodySmall
             val quiet = MaterialTheme.colorScheme.onSurfaceVariant

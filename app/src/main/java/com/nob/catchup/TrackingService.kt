@@ -5,11 +5,13 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -99,5 +101,13 @@ class TrackingService : Service() {
 
         private val _running = MutableStateFlow(false)
         val running: StateFlow<Boolean> = _running
+
+        fun start(context: Context) {
+            ContextCompat.startForegroundService(context, Intent(context, TrackingService::class.java))
+        }
+
+        fun stop(context: Context) {
+            context.stopService(Intent(context, TrackingService::class.java))
+        }
     }
 }
