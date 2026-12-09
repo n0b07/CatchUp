@@ -8,6 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.math.sqrt
 
 const val RADAR_RANGE_M = 1000.0
@@ -17,9 +19,10 @@ fun radarFraction(meters: Double): Float =
     sqrt(meters.coerceIn(0.0, RADAR_RANGE_M) / RADAR_RANGE_M).toFloat()
 
 @Composable
-fun RadarView(modifier: Modifier = Modifier) {
+fun RadarView(preyDistanceM: Double, preyBearingDeg: Double, modifier: Modifier = Modifier) {
     val lineColor = MaterialTheme.colorScheme.primary
     val meColor = MaterialTheme.colorScheme.onSurface
+    val preyColor = MaterialTheme.colorScheme.error
 
     Canvas(modifier = modifier.aspectRatio(1f)) {
         val radius = size.minDimension / 2
@@ -33,5 +36,13 @@ fun RadarView(modifier: Modifier = Modifier) {
         drawLine(lineColor.copy(alpha = 0.25f), Offset(center.x - radius, center.y), Offset(center.x + radius, center.y), 1.dp.toPx())
 
         drawCircle(meColor, 7.dp.toPx(), center)
+
+        val preyRadius = radius * radarFraction(preyDistanceM)
+        val angle = Math.toRadians(preyBearingDeg)
+        val preyPosition = Offset(
+            x = center.x + preyRadius * sin(angle).toFloat(),
+            y = center.y - preyRadius * cos(angle).toFloat()
+        )
+        drawCircle(preyColor, 9.dp.toPx(), preyPosition)
     }
 }

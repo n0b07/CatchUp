@@ -29,14 +29,14 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
         if (here == null) {
             Text("Waiting for GPS…")
         } else {
-            RadarView(Modifier.fillMaxWidth())
+            val distance = GeoMath.distanceMeters(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
+            val bearing = GeoMath.bearingDegrees(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
+
+            RadarView(distance, bearing, Modifier.fillMaxWidth())
             Spacer(Modifier.height(24.dp))
             Text("Latitude: %.6f".format(here.latitude))
             Text("Longitude: %.6f".format(here.longitude))
             Text("Accuracy: ±%.0f m".format(here.accuracy))
-
-            val distance = GeoMath.distanceMeters(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
-            val bearing = GeoMath.bearingDegrees(here.latitude, here.longitude, Prey.LATITUDE, Prey.LONGITUDE)
 
             Spacer(Modifier.height(24.dp))
             Text("Prey: ${Prey.NAME}")

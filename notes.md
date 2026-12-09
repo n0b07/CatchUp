@@ -89,7 +89,16 @@ step 4 radar
   - colours from MaterialTheme so it works in light + dark mode
   - shown at the top of RadarScreen for now, layout gets tidied in 4.3
 
-next -> 4.2 put the prey dot on the radar (distance + bearing -> x, y)
+- 4.2 prey dot (red, error colour from theme)
+  - RadarView now takes distance + bearing
+  - how far out = radius * radarFraction(distance)
+  - x = centre.x + r * sin(bearing), y = centre.y - r * cos(bearing)
+  - sin for x / cos for y (not the usual maths way round) cos bearings start at north and go clockwise. minus on y cos y goes down on screen
+  - N = straight up, E = right, S = down, W = left
+  - for now up = north always. compass rotation is step 6
+  - moved the distance/bearing calc above the radar in RadarScreen so the radar can use them
+
+next -> 4.3 tidy the screen layout
 
 ## stuff to remember
 - package com.nob.catchup
