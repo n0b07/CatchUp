@@ -141,7 +141,19 @@ step 6 bonus
   - only right when phone is held upright in portrait
   - test on emulator: extended controls -> virtual sensors -> rotate the phone (Z-rot)
 
-next -> 6.2 smooth gps jitter (moving average)
+- 6.2 gps smoothing (Smoothing.kt)
+  - gps jumps around a few m even standing still (jitter). moving average = average of the last 4 positions, so jumps get evened out
+  - MovingAverage keeps a window (ArrayDeque) of the last 4. add a point -> drop the oldest if over 4 -> return the average
+  - LatLon = tiny data class just lat + lon. plain kotlin so it can be unit tested (android Location doesnt work in laptop tests)
+  - smoothed(4) = my own flow operator. takes the gps tap, gives a smoothed tap. used in the viewmodel: locationUpdates(...).smoothed(4).stateIn(...)
+  - Location(raw).apply { } = copy the real location (keeps accuracy, time etc) and swap in the averaged lat/lon
+  - tradeoff: bigger window = smoother but lags behind. 4 fixes at 2s = ~8s of history, ok for walking
+  - MovingAverageTest: first point = itself, 2 points = midpoint, old points get dropped
+  - kalman filter = the smarter version (task says later), not doing it now
+
+step 6 done
+
+next -> step 7 level 2 (foreground service)
 
 ## stuff to remember
 - package com.nob.catchup
