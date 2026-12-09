@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,9 +38,13 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
             Text("Hunting: ${Prey.NAME}", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(16.dp))
 
-            RadarView(distance, bearing, Modifier.fillMaxWidth())
+            val zone = Zone.forDistance(distance)
+            val color = zoneColor(zone)
+
+            RadarView(distance, bearing, color, Modifier.fillMaxWidth())
             Spacer(Modifier.height(24.dp))
 
+            Text(zone.label, style = MaterialTheme.typography.headlineLarge, color = color, fontWeight = FontWeight.Bold)
             Text(formatDistance(distance), style = MaterialTheme.typography.displaySmall)
             Text(
                 "${GeoMath.compassDirection(bearing)} (%.0f°)".format(bearing),
@@ -52,6 +58,12 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
             Text("GPS accuracy ±%.0f m".format(here.accuracy), style = small, color = quiet)
         }
     }
+}
+
+fun zoneColor(zone: Zone): Color = when (zone) {
+    Zone.Hot -> Color(0xFFE53935)
+    Zone.Warm -> Color(0xFFFB8C00)
+    Zone.Cold -> Color(0xFF1E88E5)
 }
 
 fun formatDistance(meters: Double): String =

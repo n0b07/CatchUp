@@ -115,7 +115,14 @@ step 5 zones
   - limits are named constants (HOT_UNDER_M, WARM_UP_TO_M) so theyre easy to change
   - ZoneTest.kt checks the edges (99.9, 100, 500, 500.1)
 
-next -> 5.2 colour the screen by zone
+- 5.2 zone colours: hot = red, warm = orange, cold = blue
+  - zoneColor(zone) in RadarScreen. `when (zone)` w no else -> kotlin checks every zone is covered, add a 4th zone and it wont compile till you give it a colour
+  - Color(0xFFE53935) = hex colour. first FF = fully solid (alpha), then red green blue
+  - big bold zone word above the distance in that colour
+  - prey dot uses the zone colour now (RadarView takes preyColor instead of picking red itself)
+  - kept colours out of Zone.kt so the zone logic doesnt depend on compose (tests stay simple)
+
+next -> 5.3 test hot/warm/cold w emulator + commit
 
 ## stuff to remember
 - package com.nob.catchup
