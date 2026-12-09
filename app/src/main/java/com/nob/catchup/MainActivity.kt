@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(Modifier.padding(innerPadding)) {
                         LocationPermissionGate {
-                            Text("Location allowed. Radar coming soon.")
+                            RadarScreen()
                         }
                     }
                 }

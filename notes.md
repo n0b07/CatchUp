@@ -48,7 +48,14 @@ step 2 live gps
   - WhileSubscribed(5000) = gps only runs while the screen is watching. waits 5s before stopping so rotating the phone doesnt restart gps
   - added lifecycle-viewmodel-compose lib (for viewModel() in compose, used in 2.4)
 
-next -> 2.4 show lat/lng on screen
+- 2.4 RadarScreen.kt -> shows lat, lng, accuracy. "Waiting for GPS…" until the first fix
+  - viewModel() gets the backpack (same one after rotation)
+  - collectAsStateWithLifecycle watches the scoreboard, stops watching when app goes to background -> gps stops after 5s
+  - val here = location cos kotlin cant smart cast a `by` property after the null check
+  - "%.6f".format(x) = 6 decimals, like printf. 6 decimals of lat ~ 10cm
+  - MainActivity: swapped the placeholder text for RadarScreen()
+
+next -> 2.5 test w fake location on emulator (extended controls -> location)
 
 ## stuff to remember
 - package com.nob.catchup
