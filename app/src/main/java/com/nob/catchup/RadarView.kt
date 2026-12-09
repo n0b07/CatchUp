@@ -1,0 +1,37 @@
+package com.nob.catchup
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
+import kotlin.math.sqrt
+
+const val RADAR_RANGE_M = 1000.0
+val RADAR_RINGS_M = listOf(100.0, 500.0, 1000.0)
+
+fun radarFraction(meters: Double): Float =
+    sqrt(meters.coerceIn(0.0, RADAR_RANGE_M) / RADAR_RANGE_M).toFloat()
+
+@Composable
+fun RadarView(modifier: Modifier = Modifier) {
+    val lineColor = MaterialTheme.colorScheme.primary
+    val meColor = MaterialTheme.colorScheme.onSurface
+
+    Canvas(modifier = modifier.aspectRatio(1f)) {
+        val radius = size.minDimension / 2
+        val stroke = Stroke(width = 2.dp.toPx())
+
+        RADAR_RINGS_M.forEach { ring ->
+            drawCircle(lineColor.copy(alpha = 0.5f), radius * radarFraction(ring), center, style = stroke)
+        }
+
+        drawLine(lineColor.copy(alpha = 0.25f), Offset(center.x, center.y - radius), Offset(center.x, center.y + radius), 1.dp.toPx())
+        drawLine(lineColor.copy(alpha = 0.25f), Offset(center.x - radius, center.y), Offset(center.x + radius, center.y), 1.dp.toPx())
+
+        drawCircle(meColor, 7.dp.toPx(), center)
+    }
+}

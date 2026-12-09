@@ -80,7 +80,16 @@ step 3 maths
 
 step 3 done
 
-next -> step 4 radar screen (canvas, circles, dots)
+step 4 radar
+- 4.1 RadarView.kt -> canvas w 3 rings (100m, 500m, 1km), faint cross lines, me = dot in middle
+  - aspectRatio(1f) = square
+  - radius = half the smaller side
+  - radarFraction = how far out from the centre (0 = middle, 1 = edge). uses sqrt so close distances get more room. linear would make the 100m ring tiny (10% of radius), sqrt makes it ~32%. 500m ~71%
+  - anything past 1km gets stuck at the edge (coerceIn)
+  - colours from MaterialTheme so it works in light + dark mode
+  - shown at the top of RadarScreen for now, layout gets tidied in 4.3
+
+next -> 4.2 put the prey dot on the radar (distance + bearing -> x, y)
 
 ## stuff to remember
 - package com.nob.catchup

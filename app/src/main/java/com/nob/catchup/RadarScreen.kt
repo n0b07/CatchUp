@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -28,6 +29,8 @@ fun RadarScreen(radarViewModel: RadarViewModel = viewModel()) {
         if (here == null) {
             Text("Waiting for GPS…")
         } else {
+            RadarView(Modifier.fillMaxWidth())
+            Spacer(Modifier.height(24.dp))
             Text("Latitude: %.6f".format(here.latitude))
             Text("Longitude: %.6f".format(here.longitude))
             Text("Accuracy: ±%.0f m".format(here.accuracy))
