@@ -258,3 +258,22 @@ android
 - LocalContext.current as Activity gave a warning (can crash if context isnt an activity). used requireNotNull(LocalActivity.current) instead
 - .idea/ showing in git status -> added /.idea/ to .gitignore
 - git init asked hash algo -> sha1 (github)
+
+## app icon
+- designed options on a claude design canvas, picked F2 (crosshair w compass ticks, 3 small ticks between each big one, red dot, CATCH UP under it)
+- adaptive icon (android 8+): background layer = plain dark #111418, foreground layer = the design. phones crop it to their own shape (circle, squircle..) so the design is shrunk to fit inside the middle 72 of 108
+- res/drawable/ic_launcher_background.xml + ic_launcher_foreground.xml replaced (were the green android robot). monochrome (themed icons on android 13+) reuses the foreground
+- vector drawables cant do text -> CATCH UP is the letter shapes as paths (Space Grotesk Bold)
+- notification icon ic_stat_hunt.xml = just the ring + 4 big lines + dot, white only. android draws notif icons as a white silhouette, tiny ticks + text would be mush at 24dp
+- TrackingService setSmallIcon now uses R.drawable.ic_stat_hunt instead of androids location icon
+- old mipmap-*/ic_launcher.webp files are unused now (minSdk 26 always uses the adaptive one)
+
+## app theme
+- always dark, matches the icon. no more wallpaper colours (dynamic colour) and no light mode
+- Color.kt: Night #111418 (bg), NightRaised (slightly lighter bg), Chalk #F2F2F2 (text), ChalkQuiet (grey text), Edge (outlines), TargetRed #E53935 (accent)
+- Theme.kt: one darkColorScheme, CatchUpTheme doesnt take darkTheme/dynamicColor anymore
+- primary = red -> Start hunting button is red, Stop is outlined red
+- radar rings/lines were using primary -> switched to onSurface (off-white) so the rings dont turn red and clash w the hot zone
+- themes.xml: parent Theme.Material.NoActionBar (not Light) + windowBackground night -> no white flash while the app opens
+- MainActivity: enableEdgeToEdge w SystemBarStyle.dark -> status bar icons stay light on the dark background
+- zone colours (red/orange/blue) unchanged

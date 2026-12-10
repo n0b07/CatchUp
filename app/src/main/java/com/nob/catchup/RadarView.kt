@@ -33,7 +33,7 @@ fun RadarView(
     preyColor: Color,
     modifier: Modifier = Modifier
 ) {
-    val lineColor = MaterialTheme.colorScheme.primary
+    val lineColor = MaterialTheme.colorScheme.onSurface
     val meColor = MaterialTheme.colorScheme.onSurface
     val labelColor = MaterialTheme.colorScheme.onSurface
     val northColor = Color(0xFFE53935)
