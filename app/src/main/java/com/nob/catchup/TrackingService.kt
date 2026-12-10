@@ -71,7 +71,7 @@ class TrackingService : Service() {
 
     private fun buildNotification(text: String): Notification =
         NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setSmallIcon(R.drawable.ic_stat_hunt)
             .setContentTitle("CatchUp")
             .setContentText(text)
             .setOngoing(true)
